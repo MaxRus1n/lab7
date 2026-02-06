@@ -5,7 +5,6 @@ from faker import Faker
 
 fake = Faker("uk_UA")
 
-# 20+ жіночих по батькові
 female_patr = [
     "Іванівна", "Петрівна", "Олексіївна", "Ігорівна", "Миколаївна",
     "Сергіївна", "Андріївна", "Юріївна", "Володимирівна", "Богданівна",
@@ -13,13 +12,13 @@ female_patr = [
     "Григорівна", "Федорівна", "Арсенівна", "Тарасівна", "Ярославівна"
 ]
 
-# 20+ чоловічих по батькові
 male_patr = [
     "Іванович", "Петрович", "Олексійович", "Ігорович", "Миколайович",
     "Сергійович", "Андрійович", "Юрійович", "Володимирович", "Богданович",
     "Олегович", "Романович", "Васильович", "Геннадійович", "Степанович",
     "Григорович", "Федорович", "Арсенович", "Тарасович", "Ярославович"
 ]
+
 def random_birthdate():
     year = random.randint(1938, 2008)
     month = random.randint(1, 12)
@@ -34,7 +33,6 @@ male_count = total - female_count
 
 records = []
 
-# Чоловіки (60%)
 for _ in range(male_count):
     last_name = fake.last_name_male()
     first_name = fake.first_name_male()
@@ -42,18 +40,13 @@ for _ in range(male_count):
     job = fake.job()
     city = fake.city()
     birthdate = random_birthdate()
-
+    email = fake.email()
+    phone = fake.phone_number()
     records.append([
-        "M",
-        last_name,
-        first_name,
-        patronymic,
-        job,
-        city,
-        birthdate.isoformat()
+        "M", last_name, first_name, patronymic,
+        job, city, birthdate.isoformat(), email, phone
     ])
 
-# Жінки (40%)
 for _ in range(female_count):
     last_name = fake.last_name_female()
     first_name = fake.first_name_female()
@@ -61,26 +54,20 @@ for _ in range(female_count):
     job = fake.job()
     city = fake.city()
     birthdate = random_birthdate()
-
+    email = fake.email()
+    phone = fake.phone_number()
     records.append([
-        "F",
-        last_name,
-        first_name,
-        patronymic,
-        job,
-        city,
-        birthdate.isoformat()
+        "F", last_name, first_name, patronymic,
+        job, city, birthdate.isoformat(), email, phone
     ])
 
-# Перемішуємо записи
 random.shuffle(records)
 
-# Запис у CSV
 with open(filename, "w", encoding="utf-8", newline="") as f:
     writer = csv.writer(f, delimiter=";")
     writer.writerow([
         "gender", "last_name", "first_name", "patronymic",
-        "job", "city", "birthdate"
+        "job", "city", "birthdate", "email", "phone"
     ])
     writer.writerows(records)
 
